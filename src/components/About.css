@@ -1,8 +1,0 @@
-#about { background:radial-gradient(ellipse at 20% 58%,#20183c,transparent 58%),#0c1020; border-block:1px solid var(--border); }
-.bio { display:grid; grid-template-columns: .78fr 1.22fr; align-items:center; gap:9%; }
-.bio p:not(.eyebrow) { color:var(--soft); margin-top:20px; font-size:clamp(1rem,1.24vw,1.125rem); line-height:1.8; }
-.bio strong { color:var(--ink); }
-.bio a { margin-top:28px; }
-@media(max-width:760px){
-  .bio { grid-template-columns:1fr; gap:34px; }
-}

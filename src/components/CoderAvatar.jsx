@@ -15,7 +15,7 @@ export default function CoderAvatar() {
 
   return (
     <figure className="coder reveal" data-paused={paused}>
-      <img src={avatar} width="1254" height="1254" loading="lazy"
+      <img src={avatar} width="1254" height="1254" loading="eager"
         alt="A smiling cartoon robot in a purple hoodie coding at a neon-lit workstation" />
       <svg className="coder-scene" viewBox="0 0 1254 1254" aria-hidden="true">
         <defs>

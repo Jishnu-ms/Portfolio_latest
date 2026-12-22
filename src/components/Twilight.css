@@ -1,0 +1,80 @@
+.twilight {
+  position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  background:linear-gradient(175deg,#070b27 10%,#201744 49%,var(--bg) 90%);
+}
+.landscape {
+  position:absolute; left:55.5%; top:50%; width:max(174%, min(223svh, 252%));
+  aspect-ratio:1983 / 793; transform:translate(-74%, -50%);
+  background:url('/media/twilight.webp') center / 100% 100% no-repeat;
+  mask-image:linear-gradient(transparent,black 9%,black 91%,transparent);
+}
+.landscape::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,#050923dd 55%,#070921a8 67%,transparent 71.6%,transparent 82%,#090d2b40);
+}
+.twilight::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top,var(--bg),transparent 16%,transparent 78%,#070a24a8);
+}
+.sun-halo {
+  position:absolute; left:74%; top:50%; width:22%; aspect-ratio:1;
+  background:radial-gradient(circle,#fffddb 3%,#ffb35973 28%,#ff805e00 68%);
+  mix-blend-mode:screen; animation:dayglow 5s ease-in-out infinite alternate;
+}
+@keyframes dayglow {
+  from { opacity:.12; transform:translate(-50%,-50%) scale(.85); }
+  to { opacity:.65; transform:translate(-50%,-50%) scale(1.28); }
+}
+.lake { position:absolute; inset:0; width:100%; height:100%; }
+.lake rect { fill:#fff7bb; animation:glimmer ease-in-out infinite; }
+.lake rect:nth-child(even) { animation-direction:reverse; }
+@keyframes glimmer {
+  0%,100% { transform:translateX(-14px); opacity:0; }
+  46% { opacity:.95; }
+  99% { transform:translateX(16px); opacity:0; }
+}
+.sky,.fireflies { position:absolute; inset:0; }
+.sky i,.fireflies i {
+  position:absolute; border-radius:50%; width:3px; height:3px; background:#fff;
+  box-shadow:0 0 6px 1px #c2beff; animation:twinkle ease-in-out infinite alternate;
+}
+.sky i:nth-child(3n) { width:2px; height:2px; }
+.sky i:nth-child(5n) { background:#ffd7bc; box-shadow:0 0 7px 1px #ffbe9c; }
+@keyframes twinkle {
+  from {opacity:.08; transform:scale(.45)}
+  to {opacity:.95; transform:scale(1.1)}
+}
+.meteor {
+  position:absolute; left:62%; top:8%; height:2px; width:clamp(75px,12vw,195px);
+  border-radius:100%; background:linear-gradient(90deg,#fff,#ffb79e 8%,#dfafffa8 39%, transparent);
+  filter:drop-shadow(0 0 4px #ffb4ff); animation:shoot 8s linear -1s infinite;
+}
+.meteor.second { left:33%; top:6%; animation-delay:-5s; animation-duration:11s; }
+@keyframes shoot {
+  0%,21%,100% { opacity:0; }
+  0% { transform:rotate(-21deg) translateX(9vw) scaleX(.2); }
+  5%,12% { opacity:1; }
+  21% { transform:rotate(-21deg) translateX(-30vw) scaleX(1.1); }
+}
+.fireflies i {
+  background:#ffe3a9; box-shadow:0 0 6px 2px #ffaa7788,0 0 12px 4px #ff907744;
+  animation:drift ease-in-out infinite;
+}
+@keyframes drift {
+  0%,100% { opacity:0; }
+  0% { transform:translate(0,20px); }
+  25% { opacity:.85; transform:translate(13px,-14px); }
+  55% { opacity:.18; transform:translate(-9px,-50px); }
+  76% { opacity:.85; transform:translate(8px,-76px); }
+  100% { transform:translate(28px,-110px); }
+}
+.hero[data-still=true] :is(.twilight *, .scroll svg) { animation-play-state:paused; }
+@media(min-width:761px) { .twilight::after {background:linear-gradient(to top,var(--bg),transparent 16%,transparent 78%,#070a24a8),linear-gradient(90deg,#04072455 42%,#080b235c 46%,transparent 51%);} }
+@media(max-width:760px) {
+  .landscape { width: max(250%,1130px); top:calc(100% - 125px - min(80.96vw,360px)); left:90%; }
+  .landscape::after { background:linear-gradient(black,#090d29a8 32%,transparent 55%); }
+  .twilight::after {background:linear-gradient(to top,var(--bg),transparent 17%,transparent 48%,#080d2b9c 66%,#080d2b54);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sun-halo,.lake,.sky,.fireflies,.pause-sky {display:none;}
+}

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 import './Navbar.css';
 
-const pages = ['hero', 'projects', 'about', 'skills', 'experience'];
+const pages = ['hero', 'projects', 'skills', 'experience'];
 const sections = [...pages, 'contact'];
 
 export default function Navbar() {
