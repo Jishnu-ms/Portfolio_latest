@@ -1,8 +1,6 @@
 .toolkit { display:grid; grid-template-columns:repeat(3,1fr); margin-top:36px; column-gap:40px; }
 .skill-group { padding:32px 0; border-top:1px solid var(--border); }
 .skill-group > svg { font-size:26px; color:var(--lavender); }
-.skill-group:nth-child(3n+2) > svg { color:#ffb69b; }
-.skill-group:nth-child(3n) > svg { color:#79dbd9; }
 .skill-group h3 { font-size:1.45rem; margin-top:18px; letter-spacing:-.03em; }
 .skill-group .tech { margin-bottom:0; }
 .skill-group .tech span { font-size:.88rem; }
@@ -12,4 +10,33 @@
   .skill-group { padding:24px 0; }
   .skill-group h3 { display:inline-block; vertical-align:middle; font-size:1.25rem; margin:0 0 0 14px; }
   .skill-group .tech { margin-top:14px; }
+}
+
+.toolkit-title { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.toolkit-title .heading { white-space:nowrap; }
+.signal { width:62%; flex:0 1 62%; min-width:0; overflow:visible; }
+.pulse-trail { stroke-linecap:round; stroke-dasharray:5 95; filter:drop-shadow(0 0 5px #b097ff); animation:trace linear infinite; }
+.skill-group { position:relative; --accent:var(--lavender); }
+.skill-group:nth-child(3n+2) { --accent:#ffb69b; }
+.skill-group:nth-child(3n) { --accent:#79dbd9; }
+.skill-group > svg { color:var(--accent); filter:drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 30%,transparent)); transition:transform .35s ease; }
+.skill-group::before {
+  content:''; position:absolute; inset:-1px 0 auto; height:1px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  transform-origin:left; transform:scaleX(.23); transition:transform .6s;
+}
+.skill-group:hover::before { transform:scaleX(1); }
+.skill-group:hover > svg { transform:translateY(-4px) rotate(-6deg); }
+.skill-group.arrive .tech span { animation:tag-in .45s ease-out backwards; }
+.skill-group .tech span { transition:background-color .22s,border-color .22s,color .22s; }
+.skill-group .tech span:hover {
+  background-color:color-mix(in srgb,var(--accent) 12%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 50%,transparent);
+  color:var(--ink);
+}
+@keyframes tag-in { from {opacity:0; transform:translateY(9px);} }
+@media(max-width:630px) {
+  .signal { flex-basis:46%; stroke-width:2; }
+  .toolkit-title {gap:6px;}
+  .pulse-trail { stroke-width:6; }
 }

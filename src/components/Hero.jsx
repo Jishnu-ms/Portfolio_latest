@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
-import { FiArrowDown, FiArrowDownRight, FiMapPin, FiMail, FiPause, FiPlay } from 'react-icons/fi';
+import { useState, useEffect, useContext } from 'react';
+import { FiArrowDown, FiArrowDownRight, FiMapPin, FiMail } from 'react-icons/fi';
 import { Socials } from './Socials';
+import MotionButton from './MotionButton';
+import { PageMotion } from '../motion';
 import CoderAvatar from './CoderAvatar';
 import Twilight from './Twilight';
 import './Hero.css';
@@ -23,7 +25,7 @@ function Location() {
 }
 
 export default function Hero() {
-  const [paused, setPaused] = useState(false);
+  const { paused } = useContext(PageMotion);
   return (
     <section id="hero" className="hero" aria-labelledby="name" data-still={paused}>
       {/* Keep links to the former About section pointing to the introduction. */}
@@ -50,11 +52,7 @@ export default function Hero() {
         <a className="scroll" href="#projects" aria-label="Scroll to projects"><FiArrowDown /></a>
         <div className="scene-controls">
           <Location />
-          <button className="pause-sky" type="button" onClick={() => setPaused(current => !current)}
-            aria-label={paused ? 'Play background animation' : 'Pause background animation'}
-            title={paused ? 'Play background' : 'Pause background'}>
-            {paused ? <FiPlay /> : <FiPause />}
-          </button>
+          <MotionButton />
         </div>
       </div>
     </section>

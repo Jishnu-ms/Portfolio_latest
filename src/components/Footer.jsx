@@ -6,7 +6,7 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer className="container">
-      <div className="footer-main">
+      <div className="footer-main reveal">
         <a href="#hero" className="brand"><img src="/monogram.svg" alt="" width="32" height="32" />Jishnu MS</a>
         <div className="networks"><Socials /><Channels /></div>
         <a href="#hero" className="text-link">Back to top <FiArrowUp /></a>

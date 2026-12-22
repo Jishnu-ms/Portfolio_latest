@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FiArrowUpRight, FiCheckCircle, FiMail, FiGlobe } from 'react-icons/fi';
 import { Socials } from './Socials';
+import PaperPlane from './PaperPlane';
 import './Contact.css';
 
 export default function Contact() {
@@ -45,6 +46,7 @@ export default function Contact() {
     <section id="contact" className="block" aria-labelledby="contact-title">
       <div className="container contact-inner">
         <div className="contact-copy reveal">
+          <PaperPlane />
           <p className="eyebrow">Contact</p>
           <h2 className="heading" id="contact-title">Let’s talk.</h2>
           <p>Have a project in mind? I’m open to software roles, internships and collaborations. I’d love to hear what you’re building.</p>
@@ -52,7 +54,7 @@ export default function Contact() {
           <span><FiGlobe /> Available worldwide</span>
           <Socials />
         </div>
-        <div className="form-wrap" aria-live="polite">
+        <div className="form-wrap reveal" aria-live="polite">
           {status === 'success' ? (
             <div className="sent">
               <FiCheckCircle /><h3>Message sent</h3>

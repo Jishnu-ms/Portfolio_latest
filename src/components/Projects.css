@@ -9,7 +9,7 @@
 .project,.details { display:flex; flex-direction:column; border-radius:24px; background:linear-gradient(150deg,#16192f,#0e1122); border:1px solid var(--border); overflow:hidden; }
 .project { transition:border-color .25s; }
 .project:hover { border-color:#bda6ff70; }
-.project-open { position:relative; display:block; overflow:hidden; width:100%; }
+.project-open { position:relative; border-radius:23px 23px 0 0; isolation:isolate; display:block; overflow:hidden; width:100%; }
 .art { aspect-ratio:2/1; width:100%; object-fit:cover; transition:transform .6s ease; }
 .project-open:hover .art { transform:scale(1.045); }
 .open-arrow,.close { position:absolute; top:18px; right:18px; display:grid; place-items:center; color:white; border:1px solid #ffffff50; border-radius:50%; font-size:22px; width:44px; height:44px; background:#080b198c; backdrop-filter:blur(12px); transition:background-color .2s; }
@@ -51,3 +51,62 @@
   .open-arrow { width:36px; height:36px; right:14px; top:14px; }
 }
 @media(max-width:420px) { .filters button { padding:7px 11px; font-size:.8rem; } .project-actions,.project-links { font-size:.8rem; } }
+
+/* Keep the artwork and its animated details in register during zoom. */
+.cover-scene,.cover-sheen { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; transition:transform .6s ease; }
+.project-open:hover .cover-scene { transform:scale(1.045); }
+.sonar { stroke:#a5fffc; stroke-width:2.6; fill:none; transform-origin:center; animation:ping 5s linear infinite; }
+.sonar.echo { animation-delay:-2.5s; }
+@keyframes ping {
+  from { transform:scale(.91); opacity:0; }
+  20% { opacity:.8; }
+  to { transform:scale(2.42); opacity:0; }
+}
+.route-light,.blueprint { fill:none; stroke:#fcffde; stroke-width:6; stroke-linecap:round; stroke-dasharray:4 96; filter:drop-shadow(0 0 6px #aafffc); animation:trace 7s linear infinite; }
+@keyframes trace { to {stroke-dashoffset:-100;} }
+.folio-line { stroke:#8256ea; stroke-linecap:round; stroke-width:8; stroke-dasharray:1; animation:read-line 6s ease-in-out infinite both; }
+@keyframes read-line {
+  0% { stroke-dashoffset:1; opacity:0; }
+  3%,34% { opacity:.94; }
+  13%,52% { stroke-dashoffset:0; }
+  52%,100% { opacity:0; }
+}
+.folio-star,.confetti { transform-box:fill-box; transform-origin:center; }
+.folio-star { fill:#fff7cb; filter:drop-shadow(0 0 6px #ffdeff); animation:gleam 3.6s ease-in-out infinite; }
+@keyframes gleam {
+  0%,68%,100% { transform:rotate(-30deg) scale(.15); opacity:0; }
+  34% { transform:rotate(0) scale(1); opacity:1; }
+}
+.ticket-scan { stroke:#ff3857; stroke-width:5; filter:drop-shadow(0 0 6px #ff2749); animation:scan-pass 4.2s ease-in-out infinite; }
+@keyframes scan-pass {
+  0%,60%,100% { opacity:0; }
+  12%,44% { opacity:1; }
+  0% { transform:translateY(0); }
+  58%,100% { transform:translateY(132px); }
+}
+.confetti { animation:celebrate 5s ease-in-out infinite; }
+@keyframes celebrate {
+  0% { transform:translate(-12px,-68px) rotate(0); opacity:0; }
+  28% { opacity:.94; }
+  70%,100% { transform:translate(14px,92px) rotate(215deg); opacity:0; }
+}
+.blueprint { stroke-width:3; stroke-dasharray:8 42; animation-duration:10s; }
+.window-light { fill:#ffc284; filter:drop-shadow(0 0 6px #ffc386); animation:lit 8s ease-in-out infinite; }
+.window-light.upper { animation-delay:-4s; }
+@keyframes lit { 0%,15%,77%,100% {opacity:0;} 35%,56% {opacity:.85;} }
+.cover-sheen { background:linear-gradient(115deg,transparent 32%,#eeefff2b 50%,transparent 68%); animation:polish 10s ease-in-out infinite; }
+@keyframes polish { 0% {transform:translateX(-110%);} 28%,100% {transform:translateX(110%);} }
+.project.arrive { animation:enter .6s ease-out backwards; }
+.project:nth-child(even) { animation-delay:.09s; }
+.project { transition:border-color .3s,box-shadow .3s,transform .35s; }
+.project:focus-within { border-color:var(--lavender); }
+.open-arrow,.project-actions svg,.project-links svg { transition:transform .3s,background-color .25s; }
+.project:is(:hover,:focus-within) .open-arrow { transform:rotate(10deg); }
+.project-actions button:hover svg { transform:translateX(4px); }
+.project-links a:hover svg { transform:translateY(-2px); }
+.details[open] { animation:open-details .32s cubic-bezier(.22,1,.36,1); }
+@keyframes open-details { from {opacity:0; transform:translateY(14px) scale(.97);} }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .portfolio[data-paused=false] .project:hover { transform:translateY(-5px); box-shadow:0 16px 48px #02051960,0 0 24px #9772ff12; }
+}
+@media (prefers-reduced-motion:reduce) { .cover-scene,.cover-sheen {display:none;} }

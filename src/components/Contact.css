@@ -19,3 +19,29 @@
 .sent h3 { font-size:2rem; }
 @media(max-width:900px){ .contact-inner { grid-template-columns:1fr; gap:32px; } }
 @media(max-width:550px){ .field-row { grid-template-columns:1fr; } }
+
+#contact { position:relative; isolation:isolate; overflow:hidden; }
+#contact::before {
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse at 49% 38%,#d776a944,transparent 38%),
+    radial-gradient(ellipse at 0 100%,#4230a954,transparent 52%);
+  animation:contact-sky 9s ease-in-out infinite alternate;
+}
+@keyframes contact-sky { from { opacity:.22; } to {opacity:.98;} }
+.paper-plane { display:block; width:min(90%,380px); margin:0 0 18px; overflow:visible; }
+.vapor { animation:vapor 3s linear infinite; }
+@keyframes vapor {to {stroke-dashoffset:-45;} }
+.plane { transform-box:fill-box; transform-origin:center; animation:glide 5s ease-in-out alternate infinite; filter:drop-shadow(0 0 12px #b483ff6b); }
+@keyframes glide {
+  from { transform:translate(-5px,6px) rotate(3deg); }
+  to { transform:translate(7px,-7px) rotate(-5deg); }
+}
+.form-wrap { transition:box-shadow .4s,border-color .4s; }
+.form-wrap:focus-within { border-color:#b9a1ff77; box-shadow:0 22px 75px #09041e6b,0 0 38px #9767ff16; }
+.form-wrap input,.form-wrap textarea { transition:background-color .25s,border-color .25s; }
+.form-wrap input:focus,.form-wrap textarea:focus { background-color:#b595fc0e; border-color:#bda6ff88; }
+.form-wrap button svg { transition:transform .25s; }
+.form-wrap button:hover svg { transform:translate(2px,-2px); }
+.sent > svg { animation:delivered .55s cubic-bezier(.16,1.55,.44,1); }
+@keyframes delivered {from {transform:scale(.55) rotate(-25deg); opacity:0;} }
+@media(max-width:900px) { .paper-plane { width:min(72%,300px); } }

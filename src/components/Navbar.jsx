@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
+import MotionButton from './MotionButton';
 import './Navbar.css';
 
 const pages = ['hero', 'projects', 'skills', 'experience'];
@@ -62,6 +63,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}>{page === 'hero' ? 'Home' : page}</a>
           ))}
         </div>
+        {active !== 'hero' && <MotionButton />}
         <a className="talk" href="#contact" aria-current={active === 'contact' ? 'location' : undefined}
           onClick={() => setOpen(false)}>Let’s talk <FiArrowUpRight /></a>
       </div>

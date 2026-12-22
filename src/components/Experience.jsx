@@ -1,3 +1,4 @@
+import Orbit from './Orbit';
 import './Experience.css';
 
 const milestones = [
@@ -13,6 +14,7 @@ export default function Experience() {
       <header>
         <p className="eyebrow">Experience</p>
         <h2 className="heading" id="journey-title">Work &amp; education</h2>
+        <Orbit />
       </header>
       <ol>
         {milestones.map(([date, title, place, text]) => (

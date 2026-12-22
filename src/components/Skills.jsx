@@ -1,4 +1,5 @@
 import { FiCode, FiLayout, FiServer, FiCpu, FiTool, FiCloud } from 'react-icons/fi';
+import Signal from './Signal';
 import './Skills.css';
 
 const groups = [
@@ -13,13 +14,18 @@ const groups = [
 export default function Skills() {
   return (
     <section id="skills" className="container block" aria-labelledby="skills-title">
-      <p className="eyebrow">Skills</p>
-      <h2 id="skills-title" className="heading">My toolkit</h2>
+      <header className="toolkit-title reveal">
+        <div>
+          <p className="eyebrow">Skills</p>
+          <h2 id="skills-title" className="heading">My toolkit</h2>
+        </div>
+        <Signal />
+      </header>
       <div className="toolkit">
         {groups.map(([name, Icon, skills]) => (
           <div key={name} className="skill-group reveal">
             <Icon aria-hidden="true" /><h3>{name}</h3>
-            <div className="tech">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
+            <div className="tech">{skills.map((skill,i) => <span key={skill} style={{animationDelay: i * 48 + 'ms'}}>{skill}</span>)}</div>
           </div>
         ))}
       </div>

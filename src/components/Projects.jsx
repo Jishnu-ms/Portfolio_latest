@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FiArrowRight, FiArrowUpRight, FiChevronDown, FiChevronUp, FiGithub, FiX,
   FiBookOpen, FiCalendar, FiMapPin, FiSearch, FiCrosshair } from 'react-icons/fi';
 import { projects } from '../data/projects';
+import projectEffects from './ProjectEffects';
 import './Projects.css';
 
 const icons = { book: FiBookOpen, calendar: FiCalendar, map: FiMapPin, search: FiSearch, vision: FiCrosshair };
@@ -65,10 +66,11 @@ export default function Projects() {
       </header>
       <div id="work-list" className="work-list">
         {visible.map(project => (
-          <article className="project" key={project.title}>
+          <article className="project reveal" key={project.title}>
             <button className="project-open" aria-haspopup="dialog" aria-label={`Explore ${project.title}`}
               onClick={() => setSelected(project)}>
               {artwork(project)}
+              {projectEffects(project.cover)}
               <span className="open-arrow"><FiArrowUpRight /></span>
             </button>
             <div className="project-caption">
