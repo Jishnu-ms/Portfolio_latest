@@ -11,7 +11,7 @@ It showcases my projects, skills, and includes a working contact form.
 - ⚡ Built with React + Vite
 - 📬 Contact form with Web3Forms
 - 🧭 Smooth scrolling layout
-- 💼 Project showcase section
+- 💼 Filterable project gallery and accessible case study dialogs
 - 🔗 Social media integration
 - 🚀 Deployed on Vercel
 
@@ -21,7 +21,7 @@ It showcases my projects, skills, and includes a working contact form.
 - ⚡ Vite
 - 🟨 JavaScript
 - 🎨 CSS
-- 🎯 React Icons
+- 🎯 React Icons, Manrope and Space Grotesk
 - 📩 Web3Forms API
 - ▲ Vercel
 
@@ -29,11 +29,11 @@ It showcases my projects, skills, and includes a working contact form.
 
 Clone the repository
 
-git clone https://github.com/Jishnu-ms/portfolio.git
+git clone https://github.com/Jishnu-ms/Portfolio_latest.git
 
 Navigate to project folder
 
-cd portfolio
+cd Portfolio_latest
 
 Install dependencies
 
@@ -77,3 +77,9 @@ Jishnu MS
 🌐 Portfolio: https://jishnu-ms.vercel.app/
 
 ⭐ If you like this project, give it a star!
+
+## Maintaining the portfolio
+
+Edit project descriptions, categories and public links in `src/data/projects.js`. The first four entries are featured. Project images are served from `public/media`. The portrait and original project artwork remain in `src/components/assets`.
+
+Run `npm ci`, `npm run lint` and `npm run build` before publishing. Use `npm run preview` to check the production build. Configure `VITE_WEB3FORMS_KEY` in Vercel before building to enable the form. Visitors can also use the email link.

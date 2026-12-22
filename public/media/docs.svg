@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<defs>
+  <radialGradient id="bg"><stop stop-color="#bc91fc"/><stop offset=".6" stop-color="#7652cc"/><stop offset="1" stop-color="#2c1d64"/></radialGradient>
+  <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#cfc0ff"/></linearGradient>
+  <linearGradient id="icon" x2=".2" y2="1"><stop stop-color="#bb9bff"/><stop offset="1" stop-color="#6034ca"/></linearGradient>
+  <rect id="page" x="-96" y="-126" width="192" height="252" rx="18"/>
+  <path id="star" d="M0-29Q5-4 29 0Q5 4 0 29Q-5 4-29 0Q-5-4 0-29" fill="white"/>
+</defs>
+<path fill="url(#bg)" d="M-190-240H990V670H-190Z"/>
+<g transform="translate(400 200)">
+<g fill="none" stroke="#c9b9ff" opacity=".35" transform="rotate(-20)"><ellipse rx="370" ry="111"/><ellipse rx="410" ry="154"/><ellipse rx="468" ry="201"/></g>
+<g stroke="#f6e6ff" stroke-width="2"><use href="#page" fill="#9777de" transform="translate(-47 11) rotate(-17)"/><use href="#page" fill="#bda2ff" transform="translate(-21 3) rotate(-7)"/>
+<g transform="rotate(7)">
+<use href="#page" fill="url(#paper)"/><path d="M-62-84H10" stroke="#673cca" stroke-width="14" stroke-linecap="round"/>
+<path d="M-62-45H60M-62-20H47M-62 5H59M-62 30H12M-62 55H0" stroke="#a691da" stroke-width="9" stroke-linecap="round"/>
+</g></g>
+<g transform="translate(107 53) rotate(-8)"><path d="M-51-58h103q24 0 24 24v63q0 24-24 24h-64l-38 26V53q-25 0-25-24v-63q0-24 24-24" fill="url(#icon)" stroke="#efe0ff" stroke-width="3"/>
+<use href="#star" transform="translate(-6 0) scale(1.24)"/><use href="#star" transform="translate(26 -24) scale(.45)"/></g>
+<use href="#star" transform="translate(178 -85) scale(.72)"/><use href="#star" transform="translate(-210 55) scale(.45)"/>
+</g></svg>

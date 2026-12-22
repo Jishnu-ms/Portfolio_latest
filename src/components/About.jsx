@@ -1,47 +1,24 @@
-import { FaGraduationCap, FaCode, FaBriefcase } from 'react-icons/fa';
+import { FiArrowUpRight, FiMapPin } from 'react-icons/fi';
+import portrait from './assets/profile.png';
 import './About.css';
 
-const About = () => {
+export default function About() {
   return (
-    <section id="about" className="about-section">
-      <div className="container">
-        <h2 className="section-title reveal">About Me</h2>
-        
-        <div className="about-content">
-          <div className="about-text-column reveal">
-            <p className="about-description">
-              Hello! I'm <strong className="gradient-text">Jishnu</strong>, a passionate software developer specializing in <strong className="primary-color">Flutter</strong> and <strong className="primary-color">React</strong>. I enjoy building dynamic, efficient, and beautifully designed applications that solve real-world problems.
-            </p>
-            <p className="about-description">
-              My journey involves a strong foundation in modern web and mobile frameworks, complemented by an interest in integrating AI solutions into everyday applications. I previously worked as a <strong className="primary-color">Software Engineering Intern</strong> at Richinnovations, where I developed multiple scalable Flutter apps, with my main project being Letmego.
-            </p>
-            
-            <a href="#contact" className="btn btn-primary mt-4">Let's Talk</a>
-          </div>
-          
-          <div className="about-cards-column reveal">
-            <div className="about-card glass-effect">
-              <div className="card-icon"><FaCode /></div>
-              <h3>Development</h3>
-              <p>Specialized in building scalable frontends and cross-platform mobile apps.</p>
-            </div>
-            
-            <div className="about-card glass-effect">
-              <div className="card-icon"><FaGraduationCap /></div>
-              <h3>Education</h3>
-              <p>Strong academic background focused on Computer Science and software engineering principles.</p>
-            </div>
-            
-            <div className="about-card glass-effect">
-              <div className="card-icon"><FaBriefcase /></div>
-              <h3>Experience</h3>
-              <p>Previously interned at Richinnovations, applying my technical stack to build scalable production apps like Letmego.</p>
-            </div>
-          </div>
+    <section id="about" className="block" aria-labelledby="about-title">
+      <div className="container bio">
+        <figure className="portrait reveal">
+          <img src={portrait} loading="lazy" alt="Jishnu MS" width="720" height="1280" />
+          <figcaption><FiMapPin /> Thiruvananthapuram, India</figcaption>
+        </figure>
+        <div className="reveal">
+          <p className="eyebrow">About me</p>
+          <h2 className="heading" id="about-title">Hi, I’m Jishnu.</h2>
+          <p>I’m a computer science student at <strong>Marian Engineering College</strong> in Kerala. I work across mobile apps, web interfaces and the APIs behind them.</p>
+          <p>At <strong>Richinnovations</strong>, I worked on Flutter apps including Letmego. The challenge was helping someone blocked in a parking space reach the other driver quickly.</p>
+          <p>These days I’m working on <strong>AquaLab</strong>. I’m bringing sensor readings and computer vision together so a survey team can see what was in the water at each point on a boat’s route.</p>
+          <a href="#contact" className="text-link">Let’s talk <FiArrowUpRight /></a>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

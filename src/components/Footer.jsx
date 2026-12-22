@@ -1,34 +1,20 @@
-import { FaGithub, FaLinkedin, FaTwitter, FaHeart } from 'react-icons/fa';
+import { FiArrowUp } from 'react-icons/fi';
+import { FaHeart } from 'react-icons/fa';
+import { Socials, Channels } from './Socials';
 import './Footer.css';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="footer-section">
-      <div className="container footer-container">
-        <div className="footer-content">
-          <div className="footer-logo">
-            <h2 className="gradient-text">Jishnu.</h2>
-            <p>Building intuitive and scalable digital experiences.</p>
-          </div>
-          
-          <div className="footer-socials">
-            <a href="https://github.com/Jishnu-ms" className="footer-social-link" target="_blank" rel="noreferrer"><FaGithub /></a>
-            <a href="https://www.linkedin.com/in/jishnums830/" className="footer-social-link" target="_blank" rel="noreferrer"><FaLinkedin /></a>
-            <a href="#" className="footer-social-link"><FaTwitter /></a>
-          </div>
-        </div>
-        
-        <div className="footer-bottom">
-          <p className="copyright">
-            &copy; {new Date().getFullYear()} Jishnu. All rights reserved.
-          </p>
-          <p className="built-with">
-            Built with <span className="react-color">React</span> & <FaHeart className="heart-icon" />
-          </p>
-        </div>
+    <footer className="container">
+      <div className="footer-main">
+        <a href="#hero" className="brand"><img src="/monogram.svg" alt="" width="32" height="32" />Jishnu MS</a>
+        <div className="networks"><Socials /><Channels /></div>
+        <a href="#hero" className="text-link">Back to top <FiArrowUp /></a>
+      </div>
+      <div className="footer-base">
+        <span>© {new Date().getFullYear()} Jishnu MS. All rights reserved.</span>
+        <span>Built with React and <FaHeart aria-label="love" /></span>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

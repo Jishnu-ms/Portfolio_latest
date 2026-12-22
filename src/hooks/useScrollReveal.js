@@ -1,29 +1,17 @@
 import { useEffect } from 'react';
 
-const useScrollReveal = () => {
+export default function useScrollReveal() {
   useEffect(() => {
-    const reveals = document.querySelectorAll('.reveal');
-
-    const revealOnScroll = () => {
-      const windowHeight = window.innerHeight;
-      const elementVisible = 100;
-
-      reveals.forEach((reveal) => {
-        const elementTop = reveal.getBoundingClientRect().top;
-        if (elementTop < windowHeight - elementVisible) {
-          reveal.classList.add('active');
-        } else {
-          // Optional: Remove active class if you want elements to hide again when scrolling up
-          // reveal.classList.remove('active');
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          target.classList.add('arrive');
+          observer.unobserve(target);
         }
       });
-    };
-
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Trigger once on mount
-
-    return () => window.removeEventListener('scroll', revealOnScroll);
+    });
+    document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
+    return () => observer.disconnect();
   }, []);
-};
-
-export default useScrollReveal;
+}

@@ -1,168 +1,80 @@
 import { useState } from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaCheckCircle } from 'react-icons/fa';
+import { FiArrowUpRight, FiCheckCircle, FiMail, FiGlobe } from 'react-icons/fi';
+import { Socials } from './Socials';
 import './Contact.css';
 
-const Contact = () => {
-  const [status, setStatus] = useState("idle"); // 'idle', 'submitting', 'success', 'error'
-  const [resultMessage, setResultMessage] = useState("");
+export default function Contact() {
+  const [status, setStatus] = useState('idle');
+  const [notice, setNotice] = useState('');
+  const busy = status === 'submitting';
+
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const key = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!key) {
+      setNotice('The form is offline. Please email me directly at jishnums830@gmail.com.');
+      setStatus('error');
+      return;
+    }
+    data.set('access_key', key);
+    data.set('from_name', 'Jishnu Portfolio');
+    data.set('subject', `Portfolio contact — ${data.get('subject')}`);
+    setStatus('submitting');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', body: data, signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Delivery unsuccessful');
+      form.reset();
+      setStatus('success');
+    } catch {
+      setNotice('I couldn’t confirm delivery. Please try again or email me directly.');
+      setStatus('error');
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="container">
-        <h2 className="section-title reveal">Get In Touch</h2>
-
-        <div className="contact-container">
-          <div className="contact-info reveal">
-            <h3>Let's talk about everything!</h3>
-            <p>
-              Feel free to reach out for collaborations, internship opportunities,
-              or just a friendly hello. I'm currently looking for new opportunities
-              and my inbox is always open.
-            </p>
-
-            <div className="info-items">
-              <div className="info-item">
-                <span className="info-icon"><FaEnvelope /></span>
-                <span className="info-text">jishnums830@gmail.com</span>
-              </div>
-
-              <div className="info-item">
-                <span className="info-icon"><FaMapMarkerAlt /></span>
-                <span className="info-text">Available Worldwide</span>
-              </div>
+    <section id="contact" className="block" aria-labelledby="contact-title">
+      <div className="container contact-inner">
+        <div className="contact-copy reveal">
+          <p className="eyebrow">Contact</p>
+          <h2 className="heading" id="contact-title">Let’s talk.</h2>
+          <p>Have a project in mind? I’m open to software roles, internships and collaborations. I’d love to hear what you’re building.</p>
+          <a href="mailto:jishnums830@gmail.com"><FiMail /> jishnums830@gmail.com</a>
+          <span><FiGlobe /> Available worldwide</span>
+          <Socials />
+        </div>
+        <div className="form-wrap" aria-live="polite">
+          {status === 'success' ? (
+            <div className="sent">
+              <FiCheckCircle /><h3>Message sent</h3>
+              <p>Thanks for reaching out. I’ll get back to you soon.</p>
+              <button className="button ghost" onClick={() => setStatus('idle')}>Send another message</button>
             </div>
-
-            <div className="contact-socials">
-              <a href="https://github.com/Jishnu-ms" className="social-circle" target="_blank" rel="noreferrer">
-                <FaGithub />
-              </a>
-
-              <a href="https://www.linkedin.com/in/jishnums830/" className="social-circle" target="_blank" rel="noreferrer">
-                <FaLinkedin />
-              </a>
-            </div>
-          </div>
-
-          <div className="contact-form-wrapper glass-effect reveal">
-            {status === 'success' ? (
-              <div className="success-message">
-                <FaCheckCircle className="success-icon" />
-                <h3>Message Sent!</h3>
-                <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
-
-                <button
-                  className="btn btn-secondary mt-4"
-                  onClick={() => setStatus('idle')}
-                >
-                  Send Another Message
-                </button>
+          ) : (
+            <form onSubmit={submit}>
+              <div className="field-row">
+                <label>Name<input name="name" autoComplete="name" required placeholder="Your name" disabled={busy} /></label>
+                <label>Email<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" disabled={busy} /></label>
               </div>
-            ) : (
-              <form
-                className="contact-form"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  setStatus("submitting");
-
-                  const formData = new FormData(e.target);
-
-                  // env key
-                  formData.append(
-                    "access_key",
-                    import.meta.env.VITE_WEB3FORMS_KEY
-                  );
-
-                  // optional (recommended)
-                  formData.append("subject", "Portfolio Contact");
-                  formData.append("from_name", "Jishnu Portfolio");
-
-                  try {
-                    const response = await fetch(
-                      "https://api.web3forms.com/submit",
-                      {
-                        method: "POST",
-                        body: formData
-                      }
-                    );
-
-                    const data = await response.json();
-
-                    if (data.success) {
-                      setStatus("success");
-                      e.target.reset();
-                    } else {
-                      setStatus("error");
-                      setResultMessage(
-                        data.message || "Something went wrong. Please try again."
-                      );
-                    }
-                  } catch (error) {
-                    console.error(error);
-                    setStatus("error");
-                    setResultMessage("Error submitting the form.");
-                  }
-                }}
-              >
-                <div className="form-group border-gradient">
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                    disabled={status === 'submitting'}
-                  />
-                </div>
-
-                <div className="form-group border-gradient">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                    disabled={status === 'submitting'}
-                  />
-                </div>
-
-                <div className="form-group border-gradient">
-                  <input
-                    type="text"
-                    name="subject"
-                    placeholder="Subject"
-                    required
-                    disabled={status === 'submitting'}
-                  />
-                </div>
-
-                <div className="form-group border-gradient">
-                  <textarea
-                    name="message"
-                    placeholder="Your Message"
-                    rows="5"
-                    required
-                    disabled={status === 'submitting'}
-                  ></textarea>
-                </div>
-
-                {status === 'error' && (
-                  <p className="error-message">{resultMessage}</p>
-                )}
-
-                <button
-                  type="submit"
-                  className="btn btn-primary submit-btn"
-                  disabled={status === 'submitting'}
-                >
-                  {status === 'submitting'
-                    ? "Sending..."
-                    : "Send Message"}
-                </button>
-              </form>
-            )}
-          </div>
+              <label>Subject<input name="subject" required placeholder="What’s this about?" disabled={busy} /></label>
+              <label>Message<textarea name="message" required rows="4" placeholder="Tell me a little more…" disabled={busy} /></label>
+              {status === 'error' && <p role="alert">{notice}</p>}
+              <button className="button primary" type="submit" disabled={busy}>
+                {busy ? 'Sending…' : 'Send message'} <FiArrowUpRight />
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

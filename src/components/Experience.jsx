@@ -1,62 +1,29 @@
-import { FaBriefcase, FaGraduationCap } from 'react-icons/fa';
 import './Experience.css';
 
-const experienceData = [
-  {
-    title: 'Student Developer',
-    role: 'Computer Science',
-    date: 'Ongoing',
-    description: 'Building a strong foundation in data structures, algorithms, and software engineering principles while completing coursework and multiple academic projects.',
-    icon: <FaGraduationCap />
-  },
-  {
-    title: 'Flutter Projects',
-    role: 'Mobile Development App',
-    date: 'Recent',
-    description: 'Developed and published cross-platform mobile applications including a Bible App with Firebase integration, optimizing for performance and elegant UI.',
-    icon: <FaBriefcase />
-  },
-  {
-    title: 'AI Research Project',
-    role: 'Machine Learning',
-    date: 'Recent',
-    description: 'Applied Deep Neural Networks to predict construction costs. Trained models using PyTorch and built an interactive FastAPI & React interface.',
-    icon: <FaBriefcase />
-  },
-  {
-    title: 'Software Engineering Intern',
-    role: 'Richinnovations',
-    date: 'Previous',
-    description: 'Developed multiple Flutter applications for production, where the main project was Letmego. Contributed to core features, optimized performance, and collaborated closely with the team to build scalable mobile solutions.',
-    icon: <FaBriefcase />
-  }
+const milestones = [
+  ['2026 — Present', 'AquaLab', 'Final-year project', 'Developing the route planner, simulator and monitoring dashboard for a water survey boat. Integrating a nine-class floating waste detector with geotagged readings.'],
+  ['2026', 'AI research project', 'Construction cost estimation', 'Trained a deep neural network in PyTorch to estimate construction costs. Connected predictions to a FastAPI service, a React interface and the BuildXInfo Flutter app.'],
+  ['Jun — Oct 2025', 'Software Engineering Intern', 'Richinnovations', 'Developed multiple production Flutter apps with the engineering team. My main project was Letmego, where I contributed to core features and worked on mobile performance.'],
+  ['2023 — 2027', 'B.Tech in Computer Science & Engineering', 'Marian Engineering College · KTU', 'As a student developer, I study data structures, algorithms and software engineering. My mobile projects include a published Bible app built with Flutter and Firebase.']
 ];
 
-const Experience = () => {
+export default function Experience() {
   return (
-    <section id="experience" className="experience-section">
-      <div className="container">
-        <h2 className="section-title reveal">Experience Journey</h2>
-        
-        <div className="timeline">
-          {experienceData.map((item, index) => (
-            <div key={index} className="timeline-item reveal" style={{ animationDelay: `${index * 0.15}s` }}>
-              <div className="timeline-icon-container glass-effect">
-                <span className="timeline-icon">{item.icon}</span>
-              </div>
-              
-              <div className="timeline-content glass-effect">
-                <span className="timeline-date">{item.date}</span>
-                <h3 className="timeline-title">{item.title}</h3>
-                <h4 className="timeline-role">{item.role}</h4>
-                <p className="timeline-desc">{item.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section className="container block journey" id="experience" aria-labelledby="journey-title">
+      <header>
+        <p className="eyebrow">Experience</p>
+        <h2 className="heading" id="journey-title">Work &amp; education</h2>
+      </header>
+      <ol>
+        {milestones.map(([date, title, place, text]) => (
+          <li key={title} className="reveal">
+            <span>{date}</span>
+            <h3>{title}</h3>
+            <strong>{place}</strong>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
-};
-
-export default Experience;
+}

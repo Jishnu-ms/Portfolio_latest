@@ -1,47 +1,44 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import profileImg from './assets/profile.png';
+import { useState, useEffect } from 'react';
+import { FiArrowDown, FiArrowDownRight, FiMapPin, FiMail } from 'react-icons/fi';
+import { Socials } from './Socials';
 import './Hero.css';
 
-const Hero = () => {
+const localTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
+});
+
+function Location() {
+  const [time, setTime] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 10000);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <section id="hero" className="hero-section">
-      <div className="container hero-container">
-        <div className="hero-content reveal">
-          <h1 className="hero-title">
-            Hi, I'm <span className="gradient-text">Jishnu</span>
-          </h1>
-          <h2 className="hero-subtitle">Flutter & React Developer</h2>
-          <p className="hero-tagline">
-            I build beautiful, scalable apps with Flutter, React and AI.
-          </p>
-          
-          <div className="hero-cta">
-            <a href="#projects" className="btn btn-primary">View Projects</a>
-            <a href="#contact" className="btn btn-secondary">Contact Me</a>
-          </div>
-          
-          <div className="hero-socials">
-            <a href="https://github.com/Jishnu-ms" className="social-icon" target="_blank" rel="noreferrer"><FaGithub /></a>
-            <a href="https://www.linkedin.com/in/jishnums830/" className="social-icon" target="_blank" rel="noreferrer"><FaLinkedin /></a>
-            <a href="#contact" className="social-icon"><FaEnvelope /></a>
-          </div>
+    <div className="place">
+      <FiMapPin /> Kerala, India <span /> <time>{localTime.format(time)} IST</time>
+    </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <section id="hero" className="hero" aria-labelledby="name">
+      <div className="sky" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+      <div className="container intro">
+        <div className="availability"><span />Available for work</div>
+        <h1 id="name">Jishnu MS<span>.</span></h1>
+        <h2>Full-stack Developer</h2>
+        <p>I build web and mobile apps with React, Flutter and Python, from document search to AI-powered water surveys.</p>
+        <div className="actions">
+          <a className="button primary" href="#projects">View projects <FiArrowDownRight /></a>
+          <a className="button ghost" href="#contact"><FiMail /> Contact me</a>
         </div>
-        
-        <div className="hero-image-container reveal">
-          <div className="image-wrapper">
-            <div className="glow-backdrop"></div>
-            <div className="gradient-border">
-              <img 
-                src={profileImg} 
-                alt="Jishnu" 
-                className="hero-profile-image" 
-              />
-            </div>
-          </div>
-        </div>
+      </div>
+      <div className="container hero-foot">
+        <Socials />
+        <a className="scroll" href="#projects" aria-label="Scroll to projects"><FiArrowDown /></a>
+        <Location />
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
