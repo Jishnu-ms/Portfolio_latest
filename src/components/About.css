@@ -1,13 +1,8 @@
 #about { background:radial-gradient(ellipse at 20% 58%,#20183c,transparent 58%),#0c1020; border-block:1px solid var(--border); }
 .bio { display:grid; grid-template-columns: .78fr 1.22fr; align-items:center; gap:9%; }
-.portrait { position:relative; width:100%; max-width:440px; border-radius:26px; overflow:hidden; }
-.portrait img { width:100%; height:auto; aspect-ratio: .94; object-fit:cover; object-position:50% 93%; }
-.portrait figcaption { position:absolute; bottom:0; width:100%; display:flex; align-items:center; gap:10px; font-size:.86rem; font-weight:600; padding:72px 24px 22px; background:linear-gradient(transparent,#060818ed); }
 .bio p:not(.eyebrow) { color:var(--soft); margin-top:20px; font-size:clamp(1rem,1.24vw,1.125rem); line-height:1.8; }
 .bio strong { color:var(--ink); }
 .bio a { margin-top:28px; }
 @media(max-width:760px){
   .bio { grid-template-columns:1fr; gap:34px; }
-  .portrait img { aspect-ratio:1.23; object-position:50% 85%; }
-  .portrait { max-width:100%; }
 }

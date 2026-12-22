@@ -1,0 +1,47 @@
+.coder { position:relative; width:100%; max-width:440px; border-radius:26px; overflow:hidden; background:#14102b; }
+.coder img { width:100%; height:auto; aspect-ratio:1; }
+.coder figcaption { position:absolute; bottom:0; width:100%; display:flex; align-items:center; gap:9px; font-size:clamp(.72rem,1.15vw,.86rem); font-weight:650; padding:54px 6% 5%; background:linear-gradient(transparent,#060818f5); }
+.coder button { position:absolute; right:12px; top:12px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#080a20c9; border:1px solid #ffffff47; }
+.coder button:hover { background:#211449; }
+.coder-scene { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.coder[data-paused=true] .coder-scene * { animation-play-state:paused; }
+.coder .eyes { filter:drop-shadow(0 0 8px #12dfff70); }
+.coder .blink { transform-origin:500px 595px; animation:coder-blink 5.8s ease-in-out infinite; }
+.coder .lids { opacity:0; animation:coder-lids 5.8s ease-in-out infinite; }
+@keyframes coder-blink {
+  0%,31%,36%,80%,85%,100% { transform:scaleY(1); }
+  33%,34%,82%,83% { transform:scaleY(0); }
+}
+@keyframes coder-lids {
+  0%,32%,35%,81%,84%,100% { opacity:0; }
+  33%,34%,82%,83% { opacity:1; }
+}
+.coder .beacon { animation:coder-pulse 2s ease-in-out infinite alternate; }
+@keyframes coder-pulse { from {opacity:.05} to {opacity:.92} }
+.coder .headset { filter:drop-shadow(0 0 10px #d98fff); animation:coder-ring 3s linear infinite; }
+@keyframes coder-ring { to {stroke-dashoffset:-100} }
+.coder .key-light { opacity:0; animation:coder-type 2.04s ease-out infinite; }
+@keyframes coder-type { 0%,23%,100% {opacity:0} 6% {opacity:.98} }
+.coder .spark { opacity:0; animation:coder-heart 5.8s ease-out infinite; filter:drop-shadow(0 0 7px #ff347c); }
+@keyframes coder-heart {
+  0%,67% { opacity:0; transform:translateY(16px); }
+  73%,85% { opacity:1; }
+  98%,100% { opacity:0; transform:translateY(-102px); }
+}
+/* Each row completes just before the cursor advances. */
+.coder .code-line { stroke-dasharray:1; animation:coder-row 4.23s steps(7) infinite backwards; }
+@keyframes coder-row { from {stroke-dashoffset:1} 10%,100% {stroke-dashoffset:0} }
+.coder .caret { animation:coder-cursor 4.23s steps(1) infinite; }
+@keyframes coder-cursor {
+  0% {transform:translate(87px,0)}
+  11.11% {transform:translate(65px,20px)}
+  22.22% {transform:translate(106px,40px)}
+  33.33% {transform:translate(86px,60px)}
+  44.44% {transform:translate(115px,80px)}
+  55.55% {transform:translate(75px,111px)}
+  66.66% {transform:translate(96px,131px)}
+  77.77% {transform:translate(81px,151px)}
+  88.88% {transform:translate(106px,171px)}
+}
+@media(max-width:760px) { .coder { max-width:100%; } .coder figcaption {font-size:.8rem;} }
+@media(prefers-reduced-motion:reduce) { .coder .coder-scene,.coder button {display:none;} }

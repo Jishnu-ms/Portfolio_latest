@@ -80,6 +80,6 @@ Jishnu MS
 
 ## Maintaining the portfolio
 
-Edit project descriptions, categories and public links in `src/data/projects.js`. The first four entries are featured. Project images are served from `public/media`. The portrait and original project artwork remain in `src/components/assets`.
+Edit project descriptions, categories and public links in `src/data/projects.js`. The first four entries are featured. Project images are served from `public/media`. The animated coder avatar and original project artwork are in `src/components/assets`.
 
 Run `npm ci`, `npm run lint` and `npm run build` before publishing. Use `npm run preview` to check the production build. Configure `VITE_WEB3FORMS_KEY` in Vercel before building to enable the form. Visitors can also use the email link.

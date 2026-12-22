@@ -1,15 +1,12 @@
-import { FiArrowUpRight, FiMapPin } from 'react-icons/fi';
-import portrait from './assets/profile.png';
+import { FiArrowUpRight } from 'react-icons/fi';
+import CoderAvatar from './CoderAvatar';
 import './About.css';
 
 export default function About() {
   return (
     <section id="about" className="block" aria-labelledby="about-title">
       <div className="container bio">
-        <figure className="portrait reveal">
-          <img src={portrait} loading="lazy" alt="Jishnu MS" width="720" height="1280" />
-          <figcaption><FiMapPin /> Thiruvananthapuram, India</figcaption>
-        </figure>
+        <CoderAvatar />
         <div className="reveal">
           <p className="eyebrow">About me</p>
           <h2 className="heading" id="about-title">Hi, I’m Jishnu.</h2>
