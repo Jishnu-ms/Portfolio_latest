@@ -73,7 +73,7 @@ Deploy the dist folder.
 Jishnu MS
 
 🐙 GitHub: https://github.com/Jishnu-ms  
-💼 LinkedIn: https://www.linkedin.com/in/jishnums830/  
+💼 LinkedIn: https://www.linkedin.com/in/jishnu-ms/  
 🌐 Portfolio: https://jishnu-ms.vercel.app/
 
 ⭐ If you like this project, give it a star!

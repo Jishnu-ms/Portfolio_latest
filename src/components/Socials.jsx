@@ -5,7 +5,7 @@ export function Socials() {
   return (
     <div className="socials">
       <a href="https://github.com/Jishnu-ms" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
-      <a href="https://www.linkedin.com/in/jishnums830/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
+      <a href="https://www.linkedin.com/in/jishnu-ms/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
       <a href="mailto:jishnums830@gmail.com" aria-label="Email Jishnu"><FiMail /></a>
     </div>
   );
